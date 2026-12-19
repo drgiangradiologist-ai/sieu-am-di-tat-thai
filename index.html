@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý siêu âm dị tật thai</title>
+<meta name="claude:search" content="Trang tra cứu dành cho bác sĩ siêu âm về dị tật thai nhi, chia theo từng hệ cơ quan và xếp bệnh lý theo tỷ lệ gặp từ cao xuống thấp. Mỗi bệnh có dấu hiệu siêu âm, vai trò MRI, chẩn đoán phân biệt, bất thường kèm, xét nghiệm và tiên lượng. Có công cụ gợi ý chẩn đoán theo dấu hiệu và tính lại nguy cơ trisomy 21 theo dấu hiệu mềm. Giao diện tối như phòng siêu âm, với hình quạt siêu âm thai nhi bấm được theo cơ quan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0e10;--panel:#15181b;--line:#2a2f34;--ink:#ecebe8;--mute:#a3a7ab;--red:#ff4f5e;--blue:#4c9dff;--soft:#1d2125}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:radial-gradient(120% 90% at 70% 0%,#1b2026 0%,var(--bg) 70%);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center;padding-block:28px 20px}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 20px;max-width:52ch}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:20px}
+.stats b{display:block;font-size:30px;line-height:1.1}
+.stats span{color:var(--mute);font-size:14px}
+#q{width:100%;min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:16px}
+#q::placeholder{color:#7d8287}
+svg.us{width:100%;height:auto;display:block}
+.org{cursor:pointer}
+.org text{fill:var(--ink);font:600 15px "Be Vietnam Pro",sans-serif}
+.org rect{fill:#0c0e10cc;stroke:#4a5056}
+.org line{stroke:#9aa0a6;stroke-width:1.2}
+.org:hover rect,.org:focus rect,.org.on rect{stroke:var(--red);fill:#2a1216}
+.org.on text{fill:#fff}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;padding:14px 16px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav.tabs a.on{color:var(--ink);border-color:var(--red)}
+main{padding-block:24px 48px}
+.view{display:none}.view.on{display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.7;margin-left:4px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:6px 0 4px}
+.sub{color:var(--mute);margin:0 0 18px}
+.list details{border-top:1px solid var(--line)}
+.list details:last-child{border-bottom:1px solid var(--line)}
+.list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(90px,28%) 6.5em;gap:12px;align-items:center;padding:14px 4px}
+.list summary::-webkit-details-marker{display:none}
+.rk{color:var(--mute);font-variant-numeric:tabular-nums}
+.nm b{display:block;font-weight:600;line-height:1.3}
+.nm i{color:var(--mute);font-size:14px;font-style:normal}
+.nm em{font-style:normal;font-size:13px;color:var(--blue);margin-right:6px}
+.bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--red);border-radius:5px}
+.pv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pv small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+details[open] summary{background:var(--panel)}
+.body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 32px;padding:6px 4px 22px 3.4em;background:var(--panel)}
+.body h4{margin:14px 0 4px;font-size:14px;color:var(--red);font-weight:600}
+.body p,.body ul{margin:0;font-size:15.5px}
+.body ul{padding-left:18px}
+.body li{margin-bottom:3px}
+.body .us{grid-row:span 3}
+.body .links a{margin-right:14px;font-size:14px}
+.meta{color:var(--mute);font-size:14px;margin-top:2px}
+.empty{color:var(--mute);padding:24px 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.sg h3{font-size:15px;color:var(--mute);margin:16px 0 8px;font-weight:600}
+.res{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;width:100%}
+.card:hover{border-color:#4a5056}
+.card .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card b{font-weight:600}
+.card .sc{font-variant-numeric:tabular-nums;color:var(--red);font-weight:700;flex:none}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:6px;margin:6px 6px 0 0;background:#2a1216;color:#ffc2c8}
+.tag.miss{background:var(--soft);color:var(--mute)}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
+.risk{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.risk label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.risk input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+.prior{display:flex;align-items:center;gap:8px;margin:8px 0 14px}
+.prior input{width:9em;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.out{font-size:clamp(36px,5vw,52px);font-weight:700;line-height:1.05;margin:6px 0}
+.out small{font-size:16px;color:var(--mute);font-weight:400;display:block;margin-top:6px}
+.lrrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.lrrow .bar span{background:var(--blue)}
+.lrrow .bar span.pos{background:var(--red)}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:12px;margin-top:16px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.refs a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink)}
+.refs a b{display:block;margin-bottom:4px}
+.refs a span{color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:20px 32px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.list summary{grid-template-columns:1.8em minmax(0,1fr) 5.6em}.list summary .bar{display:none}.body{padding-left:8px}}
+@media(prefers-reduced-motion:no-preference){.bar span{transition:width .3s}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <h1>Trợ lý siêu âm dị tật thai</h1>
+   <p class="lead">Tra cứu bệnh lý theo từng hệ cơ quan, xếp theo tỷ lệ gặp từ cao xuống thấp. Mỗi bệnh gồm dấu hiệu siêu âm, vai trò MRI, chẩn đoán phân biệt, bất thường kèm, xét nghiệm và tiên lượng.</p>
+   <div class="stats" id="stats"></div>
+   <input id="q" type="search" placeholder="Tìm bệnh, dấu hiệu, gen… (vd: bóng đôi, CPAM, 22q11)" aria-label="Tìm kiếm" autocomplete="off">
+  </div>
+  <svg class="us" viewBox="0 0 600 420" role="img" aria-label="Hình quạt siêu âm thai nhi, bấm vào cơ quan để mở chương">
+   <defs>
+    <radialGradient id="fan" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#3a3d40"/><stop offset=".6" stop-color="#1c1e20"/><stop offset="1" stop-color="#0e0f10"/></radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d9d6"/><stop offset="1" stop-color="#8d8f90"/></linearGradient>
+    <filter id="spk" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .8 0 0 0 0 .8 0 0 0 0 .8 0 0 0 .55 -.18"/></filter>
+    <clipPath id="clip"><path d="M300 12 L43 318 A400 400 0 0 0 557 318 Z"/></clipPath>
+   </defs>
+   <path d="M300 12 L43 318 A400 400 0 0 0 557 318 Z" fill="url(#fan)"/>
+   <g clip-path="url(#clip)">
+    <rect width="600" height="420" filter="url(#spk)" opacity=".5"/>
+    <path d="M318 38 C405 100 475 185 528 300 L505 306 C455 200 388 125 306 64 Z" fill="#b9b9b5" opacity=".7"/>
+    <path d="M360 262 C380 300 420 300 440 270 C460 230 430 150 470 120" fill="none" stroke="#9c9d9b" stroke-width="7" opacity=".8"/>
+    <path d="M248 160 C300 120 400 125 440 175 C470 215 455 262 405 275 C350 290 280 280 250 250 Z" fill="url(#skin)"/>
+    <path d="M262 150 C320 112 405 118 446 168" fill="none" stroke="#f4f4f0" stroke-width="5" stroke-dasharray="7 4"/>
+    <circle cx="190" cy="200" r="66" fill="url(#skin)"/>
+    <circle cx="190" cy="200" r="58" fill="#4a4c4d"/>
+    <path d="M150 190 C170 170 205 172 222 190 C205 200 175 202 150 190 Z" fill="#111"/>
+    <path d="M140 225 C150 250 175 258 192 248" fill="none" stroke="#d6d6d2" stroke-width="3"/>
+    <path d="M128 222 C118 240 126 262 146 266 C156 270 166 262 164 252" fill="url(#skin)"/>
+    <ellipse cx="300" cy="212" rx="22" ry="18" fill="#5c5e5f"/>
+    <path d="M292 204 h16 v16 h-16z M300 204 v16 M292 212 h16" fill="#111" stroke="#7a7c7d" stroke-width="1.5"/>
+    <ellipse cx="355" cy="225" rx="16" ry="11" fill="#0e0e0e"/>
+    <ellipse cx="388" cy="182" rx="15" ry="9" fill="#6a6c6d" stroke="#1a1a1a" stroke-width="3"/>
+    <path d="M410 265 C445 285 480 270 490 240 C495 222 482 210 468 218" fill="none" stroke="url(#skin)" stroke-width="20" stroke-linecap="round"/>
+    <path d="M300 250 C305 285 330 300 350 292" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round"/>
+   </g>
+   <g id="orgs"></g>
+  </svg>
+ </div>
+</header>
+<nav class="tabs"><div class="wrap">
+ <a href="#chuong" data-v="chuong">Theo hệ cơ quan</a>
+ <a href="#dau-hieu" data-v="dau-hieu">Gợi ý theo dấu hiệu</a>
+ <a href="#nguy-co" data-v="nguy-co">Dấu hiệu mềm và nguy cơ T21</a>
+ <a href="#tai-lieu" data-v="tai-lieu">Tài liệu tham khảo</a>
+</div></nav>
+<main class="wrap">
+ <section class="view" id="v-chuong">
+  <div class="chips" id="chaps"></div>
+  <h2 id="ct"></h2>
+  <p class="sub" id="cs"></p>
+  <div class="list" id="list"></div>
+ </section>
+ <section class="view" id="v-dau-hieu">
+  <h2>Gợi ý chẩn đoán theo dấu hiệu siêu âm</h2>
+  <p class="sub">Chọn các dấu hiệu bạn thấy. Danh sách xếp theo số dấu hiệu trùng khớp, sau đó theo tỷ lệ gặp. Đây là gợi ý chẩn đoán phân biệt, không phải chẩn đoán.</p>
+  <div class="grid2">
+   <div>
+    <div id="signs"></div>
+    <p><button class="btn" id="clr" type="button">Bỏ chọn tất cả</button></p>
+   </div>
+   <div>
+    <h3 id="rh" style="margin:16px 0 10px;font-size:18px"></h3>
+    <div class="res" id="res"></div>
+   </div>
+  </div>
+ </section>
+ <section class="view" id="v-nguy-co">
+  <h2>Tính lại nguy cơ trisomy 21 theo dấu hiệu mềm quý II</h2>
+  <p class="sub">Nguy cơ sau = nguy cơ trước × LR. Dấu hiệu có mặt dùng LR dương; dấu hiệu đã kiểm tra mà không có dùng LR âm. Hệ số theo phân tích gộp của Agathokleous và cộng sự (Ultrasound Obstet Gynecol 2013).</p>
+  <div class="grid2">
+   <div class="risk">
+    <div class="prior"><label for="prior" style="min-height:auto">Nguy cơ trước: 1 /</label><input id="prior" type="number" min="2" step="1" value="1000" inputmode="numeric"></div>
+    <div id="mk"></div>
+   </div>
+   <div>
+    <div class="meta">Nguy cơ sau khi điều chỉnh</div>
+    <div class="out" id="out"></div>
+    <div id="lrs"></div>
+    <p class="note">Chỉ dùng cho thai đã có nguy cơ nền từ tuổi mẹ hoặc sàng lọc quý I. Không áp dụng sau khi đã có kết quả cfDNA (NIPT): khi đó dấu hiệu mềm đơn độc gần như không làm thay đổi xử trí. Dị tật lớn không được tính theo cách này mà là chỉ định xét nghiệm chẩn đoán.</p>
+   </div>
+  </div>
+ </section>
+ <section class="view" id="v-tai-lieu">
+  <h2>Tài liệu tham khảo</h2>
+  <p class="sub">Tỷ lệ gặp trong trang là giá trị xấp xỉ trên 10.000 ca sinh, tổng hợp từ EUROCAT và y văn, dùng để xếp thứ tự. Luôn đối chiếu với hướng dẫn hiện hành và bối cảnh lâm sàng.</p>
+  <div class="refs">
+   <a href="https://www.fetalmedicine.org/website/courseDetail?categoryName=Fetal%20abnormalities&chapterId=1989379476931768322"><b>The Fetal Medicine Foundation</b><span>Khóa học Fetal abnormalities, theo từng hệ cơ quan</span></a>
+   <a href="https://thefetus.net/content/articles"><b>TheFetus.net</b><span>Thư viện ca bệnh và bài viết theo từng dị tật</span></a>
+   <a href="https://www.isuog.org/clinical-resources/isuog-guidelines.html"><b>ISUOG Practice Guidelines</b><span>Siêu âm quý I, quý II, tim thai, thần kinh thai, MRI thai</span></a>
+   <a href="https://eu-rd-platform.jrc.ec.europa.eu/eurocat_en"><b>EUROCAT</b><span>Số liệu dịch tễ dị tật bẩm sinh châu Âu</span></a>
+   <a href="https://radiopaedia.org/"><b>Radiopaedia</b><span>Hình ảnh siêu âm và MRI minh họa</span></a>
+   <a href="https://pubmed.ncbi.nlm.nih.gov/23208748/"><b>Agathokleous 2013</b><span>Phân tích gộp LR của dấu hiệu mềm quý II với T21</span></a>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">Công cụ hỗ trợ tham khảo cho bác sĩ, không thay thế đánh giá lâm sàng, tư vấn di truyền và hội chẩn tiền sản.</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const CH=window.CH,DX=window.DX,SIGNS=window.SIGNS,MK=window.MARKERS;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"d").toLowerCase();
+const signName={};SIGNS.forEach(g=>g.s.forEach(([k,v])=>signName[k]=v));
+const chName=Object.fromEntries(CH.map(c=>[c.id,c.vi]));
+const byId=Object.fromEntries(DX.map(d=>[d.id,d]));
+const maxP=Math.max(...DX.map(d=>d.p));
+const w=p=>Math.max(3,Math.log10(p*10+1)/Math.log10(maxP*10+1)*100);
+const fp=p=>p>=10?Math.round(p).toLocaleString("vi-VN"):p.toLocaleString("vi-VN",{maximumFractionDigits:2});
+const sorted=a=>a.slice().sort((x,y)=>y.p-x.p);
+const hay=d=>norm([d.vi,d.en,d.us.join(" "),d.ddx,d.as,d.wk,d.mri,d.pg,(d.t||[]).map(t=>signName[t]).join(" ")].join(" "));
+DX.forEach(d=>d.h=hay(d));
+
+let st={v:"chuong",c:"cns",q:"",sg:[],prior:1000,mk:{},open:""};
+
+$("stats").innerHTML=[[CH.length,"chương"],[DX.length,"bệnh lý và dấu hiệu"],[Object.keys(signName).length,"dấu hiệu để gợi ý"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+
+// Nhãn cơ quan trên hình siêu âm
+const ORG=[["cns","Não",150,60,190,150],["face","Mặt – cổ",40,250,128,240],["heart","Tim",250,330,300,225],["thorax","Lồng ngực",120,355,285,200],["gi","Tiêu hóa",370,355,355,225],["wall","Thành bụng",300,385,335,282],["uro","Thận",420,320,388,186],["msk","Chi",500,265,480,245],["adnexa","Bánh rau",440,50,405,118],["cns","Cột sống",330,120,350,138]];
+$("orgs").innerHTML=ORG.map(([c,t,x,y,tx,ty])=>{const wd=t.length*8.6+18;return `<g class="org" data-c="${c}" tabindex="0" role="button" aria-label="${t}"><line x1="${x+wd/2}" y1="${y}" x2="${tx}" y2="${ty}"/><circle cx="${tx}" cy="${ty}" r="3.5" fill="#ff4f5e"/><rect x="${x}" y="${y-15}" width="${wd}" height="30" rx="8"/><text x="${x+wd/2}" y="${y+5}" text-anchor="middle">${t}</text></g>`}).join("");
+document.querySelectorAll(".org").forEach(g=>{const f=()=>{st.c=g.dataset.c;st.q="";$("q").value="";go("chuong");document.getElementById("v-chuong").scrollIntoView({behavior:"smooth"})};g.addEventListener("click",f);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})});
+
+function row(d,i,showCh){
+ const links=`<a href="https://www.google.com/search?q=${encodeURIComponent("site:thefetus.net "+d.en)}">TheFetus.net</a><a href="https://radiopaedia.org/search?q=${encodeURIComponent(d.en)}">Radiopaedia</a><a href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent("prenatal diagnosis "+d.en)}">PubMed</a>`;
+ return `<details id="d-${d.id}"${st.open===d.id?" open":""}><summary><span class="rk">${i+1}</span><span class="nm">${showCh?`<em>${esc(chName[d.c])}</em>`:""}<b>${esc(d.vi)}</b><i>${esc(d.en)}</i></span><span class="bar"><span style="width:${w(d.p)}%"></span></span><span class="pv">${fp(d.p)}<small>/10.000</small></span></summary>
+ <div class="body">
+  <div class="us"><h4>Dấu hiệu siêu âm</h4><ul>${d.us.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="meta">Tỷ lệ: ${esc(d.pn)}. Phát hiện: ${esc(d.ga)}.</p></div>
+  <div><h4>Vai trò MRI</h4><p>${esc(d.mri)}</p></div>
+  <div><h4>Chẩn đoán phân biệt</h4><p>${esc(d.ddx)}</p></div>
+  <div><h4>Bất thường kèm, di truyền</h4><p>${esc(d.as)}</p></div>
+  <div><h4>Xét nghiệm và xử trí</h4><p>${esc(d.wk)}</p></div>
+  <div><h4>Tiên lượng</h4><p>${esc(d.pg)}</p></div>
+  <div class="links"><h4>Tra cứu thêm</h4>${links}</div>
+ </div></details>`;
+}
+
+function renderChap(){
+ const n=Object.fromEntries(CH.map(c=>[c.id,DX.filter(d=>d.c===c.id).length]));
+ $("chaps").innerHTML=CH.map(c=>`<button class="chip${!st.q&&st.c===c.id?" on":""}" data-c="${c.id}" type="button">${esc(c.vi)}<small>${n[c.id]}</small></button>`).join("");
+ document.querySelectorAll(".org").forEach(g=>g.classList.toggle("on",g.dataset.c===st.c&&!st.q));
+ let items,title,sub;
+ if(st.q.trim()){
+  const terms=norm(st.q).split(/\s+/).filter(Boolean);
+  items=sorted(DX.filter(d=>terms.every(t=>d.h.includes(t))));
+  title=`Kết quả cho “${st.q.trim()}”`;sub=`${items.length} mục, xếp theo tỷ lệ gặp, trên mọi chương.`;
+ }else{
+  const c=CH.find(x=>x.id===st.c);items=sorted(DX.filter(d=>d.c===st.c));
+  title=`${c.vi}`;sub=`${c.ref}. ${items.length} mục, xếp theo tỷ lệ gặp trên 10.000 ca sinh (thang log).`;
+ }
+ $("ct").textContent=title;$("cs").textContent=sub;
+ $("list").innerHTML=items.length?items.map((d,i)=>row(d,i,!!st.q.trim())).join(""):`<p class="empty">Không tìm thấy. Thử từ khóa khác hoặc tên tiếng Anh.</p>`;
+}
+$("chaps").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.c=b.dataset.c;st.q="";$("q").value="";st.open="";renderChap();save()});
+$("list").addEventListener("toggle",e=>{if(e.target.open)st.open=e.target.id.slice(2);else if(st.open===e.target.id.slice(2))st.open="";save()},true);
+$("q").addEventListener("input",e=>{st.q=e.target.value;if(st.v!=="chuong")go("chuong");else renderChap();save()});
+
+function renderSigns(){
+ $("signs").innerHTML=SIGNS.map(g=>`<div class="sg"><h3>${esc(g.g)}</h3><div class="chips">${g.s.map(([k,v])=>`<button class="chip${st.sg.includes(k)?" on":""}" data-s="${k}" type="button" aria-pressed="${st.sg.includes(k)}">${esc(v)}</button>`).join("")}</div></div>`).join("");
+ const sel=st.sg;
+ if(!sel.length){$("rh").textContent="Chưa chọn dấu hiệu";$("res").innerHTML=`<p class="empty">Chọn một hoặc nhiều dấu hiệu bên trái, ví dụ “Dấu bóng đôi” và “Đa ối”.</p>`;return}
+ const r=DX.filter(d=>d.c!=="marker").map(d=>{const m=(d.t||[]).filter(t=>sel.includes(t));return{d,m,f:m.length/Math.max(1,(d.t||[]).length)}}).filter(x=>x.m.length).sort((a,b)=>b.m.length-a.m.length||b.f-a.f||b.d.p-a.d.p).slice(0,15);
+ $("rh").textContent=r.length?`${r.length} gợi ý hàng đầu`:"Không có bệnh lý phù hợp";
+ $("res").innerHTML=r.map(({d,m})=>`<button class="card" type="button" data-id="${d.id}"><div class="top"><b>${esc(d.vi)}</b><span class="sc">${m.length}/${sel.length}</span></div><div class="meta">${esc(chName[d.c])} · ${fp(d.p)}/10.000</div><div>${m.map(t=>`<span class="tag">${esc(signName[t])}</span>`).join("")}${(d.t||[]).filter(t=>!sel.includes(t)).slice(0,4).map(t=>`<span class="tag miss">${esc(signName[t])}</span>`).join("")}</div></button>`).join("");
+}
+$("signs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.s;st.sg=st.sg.includes(k)?st.sg.filter(x=>x!==k):[...st.sg,k];renderSigns();save()});
+$("clr").addEventListener("click",()=>{st.sg=[];renderSigns();save()});
+$("res").addEventListener("click",e=>{const b=e.target.closest(".card");if(!b)return;openDx(b.dataset.id)});
+function openDx(id){const d=byId[id];st.c=d.c;st.q="";$("q").value="";st.open=id;go("chuong");const el=$("d-"+id);if(el)el.scrollIntoView({block:"start"})}
+
+function renderRisk(){
+ $("mk").innerHTML=MK.map(id=>{const d=byId[id];const v=st.mk[id]||"";return `<label><input type="checkbox" id="mk-${id}" data-id="${id}"${v?" checked":""}>${esc(d.vi.replace(" (dấu hiệu mềm)",""))}</label>`}).join("");
+ calcRisk();
+}
+function calcRisk(){
+ const N=Math.max(2,+$("prior").value||1000);st.prior=N;
+ let lr=1;const rows=MK.map(id=>{const d=byId[id];const on=!!st.mk[id];const v=on?d.lr.pos:d.lr.neg;lr*=v;return{n:d.vi.replace(" (dấu hiệu mềm)",""),v,on}});
+ const odds=lr/(N-1);const post=Math.round(1+1/odds);
+ $("out").innerHTML=`1 / ${post.toLocaleString("vi-VN")}<small>LR tổng hợp ${lr.toLocaleString("vi-VN",{maximumFractionDigits:2})} · nguy cơ ${(100*odds/(1+odds)).toLocaleString("vi-VN",{maximumFractionDigits:2})}%</small>`;
+ const mx=Math.log10(30);
+ $("lrs").innerHTML=rows.map(r=>`<div class="lrrow"><span>${esc(r.n)}</span><span class="bar"><span class="${r.on?"pos":""}" style="width:${Math.max(4,Math.abs(Math.log10(r.v))/mx*100)}%"></span></span><span style="text-align:right">${r.v.toLocaleString("vi-VN")}</span></div>`).join("");
+}
+$("mk").addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)st.mk[id]=1;else delete st.mk[id];calcRisk();save()});
+$("prior").addEventListener("input",()=>{calcRisk();save()});
+
+const VIEWS=["chuong","dau-hieu","nguy-co","tai-lieu"];
+function go(v){if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);show(v)}
+function show(v){
+ if(!VIEWS.includes(v))v="chuong";st.v=v;
+ VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
+ document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+ if(v==="chuong")renderChap();if(v==="dau-hieu")renderSigns();if(v==="nguy-co")renderRisk();
+ save();
+}
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+addEventListener("claude:export",e=>e.detail.setRows("#list",sorted(DX).map(d=>({"Chương":chName[d.c],"Bệnh lý":d.vi,"Tên tiếng Anh":d.en,"Tỷ lệ /10.000":fp(d.p),"Ghi chú tỷ lệ":d.pn,"Thời điểm phát hiện":d.ga,"Dấu hiệu siêu âm":d.us.join("; "),"MRI":d.mri,"Chẩn đoán phân biệt":d.ddx,"Bất thường kèm":d.as,"Xét nghiệm, xử trí":d.wk,"Tiên lượng":d.pg}))));
+
+function save(){try{localStorage.setItem("tlsa",JSON.stringify({c:st.c,sg:st.sg,prior:st.prior}))}catch(e){}}
+function start(data){
+ let had=false;try{const raw=localStorage.getItem("tlsa");had=!!raw;const s=JSON.parse(raw||"{}");if(s.c&&CH.some(c=>c.id===s.c))st.c=s.c;if(Array.isArray(s.sg))st.sg=s.sg.filter(k=>signName[k]);if(s.prior)st.prior=s.prior}catch(e){}
+ if(data&&data.c)Object.assign(st,data);
+ if(!st.sg.length&&!had)st.sg=["doubleBubble","poly"];
+ $("q").value=st.q||"";$("prior").value=st.prior;
+ show(location.hash.slice(1)||st.v);
+}
+window.claude?.hot?.snapshot?.(()=>({c:st.c,q:st.q,sg:st.sg,prior:st.prior,mk:st.mk,open:st.open,v:st.v}));
+let booted=false;const boot=d=>{if(booted)return;booted=true;start(d||{})};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
